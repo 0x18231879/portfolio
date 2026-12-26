@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cross</title>
+<meta name="description" content="cross — end-to-end encryption, passive network monitoring, trading engines, and self-hosted infrastructure.">
+<meta name="theme-color" content="#070707">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23070707'/%3E%3Cpath d='M14 4h4v24h-4zM4 14h24v4H4z' fill='%23e11d36'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Recursive:slnt,wght,CASL,CRSV,MONO@0,400..700,0,1,1&family=Share+Tech+Mono&display=swap">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+<a class="skip" href="#main">skip to content</a>
+
+<svg class="defs" aria-hidden="true" width="0" height="0">
+  <filter id="ink-a" x="-12%" y="-25%" width="124%" height="150%"><feTurbulence type="fractalNoise" baseFrequency=".06 .09" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="3.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="ink-b" x="-12%" y="-25%" width="124%" height="150%"><feTurbulence type="fractalNoise" baseFrequency=".06 .09" numOctaves="2" seed="23"/><feDisplacementMap in="SourceGraphic" scale="3.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="ink-line" x="-5%" y="-300%" width="110%" height="700%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="11"/><feDisplacementMap in="SourceGraphic" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter>
+</svg>
+
+<nav aria-label="Sections">
+  <div id="side">
+    <i id="side-fill"></i>
+    <a href="#top"><span>top</span></a>
+    <a href="#e2ee"><span>e2ee-core</span></a>
+    <a href="#netwatch"><span>netwatch</span></a>
+    <a href="#zf-trading"><span>zf-trading</span></a>
+    <a href="#mimmick"><span>mimmick</span></a>
+    <a href="#homelab"><span>homelab</span></a>
+    <a href="#contact"><span>contact</span></a>
+  </div>
+</nav>
+
+<main id="main">
+  <header id="top">
+    <div class="hero-meta">
+      <span>cross / software &amp; systems</span>
+      <span class="avail"><i></i> available for freelance</span>
+    </div>
+    <h1 class="wordmark" aria-label="cross">cross<i class="cursor" aria-hidden="true"></i></h1>
+    <div class="hero-copy">
+      <p class="lead">i build systems that <span class="nb"><b class="stamp">watch</b>,</span> <span class="nb"><b class="stamp">decide</b>,</span> and <span class="nb"><b class="stamp">keep secrets</b>.</span></p>
+      <p class="hero-sub"><span class="srv">end-to-end encryption</span> <i>·</i> <span class="srv">passive network monitoring</span> <i>·</i> <span class="srv">real-time trading engines</span> <i>·</i> <span class="srv">self-hosted infrastructure</span></p>
+      <p class="links"><a class="out" href="https://github.com/0x18231879">github</a><a class="out quiet" href="#contact">work with me</a></p>
+    </div>
+    <nav class="index" aria-label="Selected systems">
+      <a href="#e2ee"><span class="num">01</span><span class="t">e2ee-core</span><span class="d">end-to-end encryption</span><span class="arrow">↘</span></a>
+      <a href="#netwatch"><span class="num">02</span><span class="t">netwatch</span><span class="d">passive network detection</span><span class="arrow">↘</span></a>
+      <a href="#zf-trading"><span class="num">03</span><span class="t">zf-trading</span><span class="d">a watching &amp; deciding engine</span><span class="arrow">↘</span></a>
+      <a href="#mimmick"><span class="num">04</span><span class="t">mimmick</span><span class="d">servers, tracked and moved</span><span class="arrow">↘</span></a>
+      <a href="#homelab"><span class="num">05</span><span class="t">homelab</span><span class="d">the infrastructure underneath</span><span class="arrow">↘</span></a>
+    </nav>
+  </header>
+
+  <section id="e2ee" class="band">
+    <div class="name">
+      <p class="idx">01 / cryptography</p>
+      <h2>e2ee-core</h2>
+      <p><b class="stamp">not audited</b></p>
+      <p><a class="out" href="https://github.com/0xkrul/E2EE-Core">source</a></p>
+      <p class="credit">co-built with <a href="https://github.com/0xkrul">0xkrul</a></p>
+    </div>
+    <div class="say">
+      <p>end-to-end encryption for chat, in typescript. <b>every message gets its own key</b>, and the keys change when the other person replies.</p>
+      <p class="aside">signal-style double ratchet, x25519, xchacha20-poly1305, ed25519 identity keys, out-of-order delivery, and padding that doesn't leak message length.</p>
+      <ul class="stack" aria-label="Stack"><li>typescript</li><li>x25519</li><li>double ratchet</li><li>xchacha20</li><li>ed25519</li></ul>
+    </div>
+    <div class="demo">
+      <div class="panel chat">
+        <div class="chat-top"><div class="tabs" role="tablist" aria-label="Message scenarios" id="ee-tabs"></div><button type="button" id="ee-server" aria-pressed="false">what the server sees</button></div>
+        <p class="bar note">this runs the actual library. <b>send something.</b></p>
+        <div id="ee-log" class="chat-log" role="log" aria-label="Chat" tabindex="0"></div>
+        <form id="ee-form" class="chat-form">
+          <fieldset><legend class="unseen">send as</legend>
+            <label><input type="radio" name="who" value="alice" checked><span>alice</span></label>
+            <label><input type="radio" name="who" value="bob"><span>bob</span></label></fieldset>
+          <input id="ee-text" maxlength="200" placeholder="say something" aria-label="Message" autocomplete="off">
+          <button type="submit">send</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="netwatch" class="band">
+    <div class="name">
+      <p class="idx">02 / network</p>
+      <h2>netwatch</h2>
+      <p><b class="stamp">running on the lan</b></p>
+      <p class="credit">rust · libpcap · sqlite</p>
+    </div>
+    <div class="say">
+      <p>a passive network monitor. it never sends a packet to find a device — it listens to what the lan is already saying, names new hosts, watches every flow, and <b>only speaks when something deserves it</b>.</p>
+      <p class="aside">snaplen 128: headers and timing, never payloads. no llm, no cloud, no scan noise. the three frames below are synthetic; the rules they run through are the real ones.</p>
+      <ul class="stack" aria-label="Stack"><li>rust</li><li>libpcap</li><li>oui</li><li>sqlite</li><li>single binary</li><li>embedded ui</li></ul>
+    </div>
+    <div class="demo">
+      <div class="panel nw">
+        <div class="chat-top"><div class="tabs" role="tablist" aria-label="Synthetic capture scenarios" id="nw-tabs"></div><button type="button" id="nw-run">run frame</button></div>
+        <div class="nw-stage">
+          <div class="nw-track">
+            <div class="nw-track-inner" aria-hidden="true">
+              <i class="nw-rail"></i><i class="nw-packet" id="nw-packet"></i>
+              <div class="nw-steps" id="nw-steps"></div>
+            </div>
+          </div>
+          <p class="bar note" id="nw-note" aria-live="polite"></p>
+          <div class="split nw-grid">
+            <div class="cell">
+              <h4>observed frame</h4>
+              <pre id="nw-frame" class="frame"></pre>
+              <div id="nw-device" class="kv"></div>
+            </div>
+            <div class="cell">
+              <h4>decision <span id="nw-state" class="state-tag"></span></h4>
+              <div id="nw-decision" class="json"></div>
+              <p class="fine" id="nw-why"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="zf-trading" class="band">
+    <div class="name">
+      <p class="idx">03 / applied systems</p>
+      <h2>zf-trading</h2>
+      <p><b class="stamp">synthetic replay</b></p>
+      <p class="credit">python · mt5 · llm veto</p>
+    </div>
+    <div class="say">
+      <p>a watching and deciding engine for xauusd. it watches ticks and candles, forms candidates at structural levels, waits for confirmation, then puts the idea through a context gate that can <b>veto the trade</b> before anything is sent.</p>
+      <p class="aside">the strategy core is deterministic. the model is only a veto — it never invents an entry. backtests stay llm-free.</p>
+      <ul class="stack" aria-label="Stack"><li>python</li><li>mt5</li><li>150s scans</li><li>llm veto</li><li>telegram / whatsapp</li><li>backtester</li></ul>
+    </div>
+    <div class="demo">
+      <div class="panel zf">
+        <div class="chat-top zf-top">
+          <span class="zf-pair">xauusd <i>·</i> h1 <i>·</i> demo replay</span>
+          <label class="switch" for="zf-veto"><input type="checkbox" id="zf-veto"><span>context gate</span></label>
+        </div>
+        <div class="zf-wrap">
+          <div class="zf-chartcell"><canvas id="zf-canvas" role="img" aria-label="Synthetic gold price candles and RSI with a divergence and confirmation point"></canvas></div>
+          <div class="zf-side">
+            <h4>decision path</h4>
+            <ol id="zf-steps" class="zf-steps"></ol>
+            <p class="zf-note" id="zf-note" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="zf-controls">
+          <button id="zf-play" type="button">play replay</button>
+          <input id="zf-scrub" type="range" min="0" max="100" value="100" aria-label="Replay position">
+          <output id="zf-clock" for="zf-scrub"></output>
+        </div>
+        <div class="zf-bottom">
+          <div id="zf-card" class="sig-card" hidden>
+            <div class="sig-top"><span>xauusd</span><b>long</b></div>
+            <dl>
+              <dt>entry zone</dt><dd>2621.6 – 2624.0</dd>
+              <dt>stop</dt><dd>2613.8</dd>
+              <dt>tp1</dt><dd>2634.0</dd>
+              <dt>tp2</dt><dd>2643.5</dd>
+              <dt>tp3</dt><dd>2652.0</dd>
+              <dt>tp4</dt><dd>2664.0</dd>
+            </dl>
+            <p class="sig-foot">synthetic example · not a signal</p>
+          </div>
+          <div id="zf-why" class="zf-why"></div>
+        </div>
+      </div>
+      <dl class="method">
+        <dt>feed</dt><dd>mt5 ticks and candles; resolve xauusds, never the broker's cfd symbol that drifts from spot.</dd>
+        <dt>watch</dt><dd>every 150 seconds: rsi divergence at support and resistance, then wait for the first reversal candle to close.</dd>
+        <dt>gate</dt><dd>deterministic rules first. an llm veto layer can reject a candidate on context; it never creates one.</dd>
+        <dt>risk</dt><dd>entry zone, stop, four take-profits, session and spread checks. fixed before dispatch.</dd>
+        <dt>dispatch</dt><dd>signal and analysis go to separate telegram and whatsapp groups. daily card at 23:55, weekly card sunday 20:05.</dd>
+        <dt>prove</dt><dd>llm-free backtests over roughly two years; a market-state digest every scan; a review loop that only proposes.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="mimmick" class="band">
+    <div class="name">
+      <p class="idx">04 / operations</p>
+      <h2>mimmick</h2>
+      <p><b class="stamp">fleet + moves</b></p>
+      <p class="credit">python · postgres · node</p>
+    </div>
+    <div class="say">
+      <p>a console for a fleet of small private servers. it keeps track of every node — health, capacity, heartbeat — and moves a site off a default host with a <b>preview before any live switch</b>.</p>
+      <p class="aside">export, inspect, private preview, a separate approval for live dns, cutover, then observation. the panel below is a synthetic snapshot.</p>
+      <ul class="stack" aria-label="Stack"><li>fleet inventory</li><li>migrations</li><li>approvals</li><li>postgres</li><li>node</li><li>dns</li></ul>
+    </div>
+    <div class="demo">
+      <div class="panel mm">
+        <div class="chat-top mm-top">
+          <span class="mm-brand">mimmick <i>·</i> fleet</span>
+          <span class="mm-snap">synthetic snapshot</span>
+        </div>
+        <div class="mm-grid">
+          <div class="mm-fleet">
+            <div class="mm-cap"><span>nodes</span><span id="mm-count"></span></div>
+            <div id="mm-nodes" class="mm-nodes" aria-label="Fleet nodes"></div>
+          </div>
+          <div class="mm-detail">
+            <div class="mm-dhead"><h4 id="mm-name"></h4><span id="mm-status" class="mm-state"></span></div>
+            <p id="mm-desc" class="mm-desc"></p>
+            <div id="mm-stats" class="mm-stats"></div>
+          </div>
+        </div>
+        <div class="mm-move">
+          <div class="mm-movehead">
+            <div class="mm-mtitle">
+              <span class="mm-kicker">move · kunde.ch</span>
+              <span class="mm-route">from <i>shared host</i> <b>→</b> <strong id="mm-target"></strong></span>
+            </div>
+            <span id="mm-move-state" class="mm-move-state"></span>
+          </div>
+          <div id="mm-track" class="mm-track" aria-label="Migration stages"></div>
+          <div class="mm-controls">
+            <button id="mm-preview" type="button">replay preview</button>
+            <button id="mm-live" type="button">approve live switch</button>
+            <p id="mm-note" class="mm-note" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+      <dl class="method">
+        <dt>inventory</dt><dd>nodes, roles, capacity and heartbeat age in one place; draining or cordoned hosts are visibly out.</dd>
+        <dt>preview</dt><dd>export, inspect and build a private preview. no domain records are touched in this stage.</dd>
+        <dt>approve</dt><dd>a live dns switch is a separate, expiring approval bound to the exact record diff.</dd>
+        <dt>cutover</dt><dd>switch, then read back dns, tls and content from two independent probes; keep the old host warm.</dd>
+        <dt>observe</dt><dd>the move stays on one timeline until verified live, or rolls back to the last known good release.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="homelab" class="band">
+    <div class="name">
+      <p class="idx">05 / infrastructure</p>
+      <h2>homelab</h2>
+      <p><b class="stamp">one box</b></p>
+      <p class="credit">debian · systemd · kvm · tailscale</p>
+    </div>
+    <div class="say">
+      <p>everything above runs on one debian box in a room. one gateway, a dns sink, isolated services, and tailscale for the doors that <b>shouldn't face the internet</b>.</p>
+      <p class="aside">systemd units with their own users, loopback-only listeners, a passive sensor on the lan, vaultwarden on the tailnet. the unglamorous part is the point.</p>
+      <ul class="stack" aria-label="Stack"><li>debian</li><li>systemd</li><li>kvm</li><li>tailscale</li><li>pi-hole</li><li>nftables</li></ul>
+    </div>
+    <div class="demo">
+      <div class="panel lab">
+        <div class="chat-top"><span>homeserver <i>·</i> one box</span><span class="lab-snap">static snapshot</span></div>
+        <div class="lab-canvas" id="lab-canvas">
+          <svg id="lab-edges" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+          <div id="lab-nodes"></div>
+        </div>
+        <div class="split lab-bottom">
+          <div class="cell"><h4>node</h4><div id="lab-detail" class="lab-detail" aria-live="polite"></div></div>
+          <div class="cell"><h4>how to read this</h4><p class="fine">click a node. lines are paths, not traffic: everything is a demo, nothing on this page touches the live network.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="band contact">
+    <div class="name">
+      <p class="idx">06 / contact</p>
+      <h2>say hi</h2>
+    </div>
+    <div class="say">
+      <p class="contact-line">have a system that needs to <b>keep running</b>? want a harder problem than another landing page?</p>
+      <p class="contact-sub">i'm available for freelance work and interesting systems.</p>
+      <p class="links"><a class="out" href="https://github.com/0x18231879">github</a><a class="out quiet" href="#top">back to top</a></p>
+    </div>
+  </section>
+</main>
+
+<footer><p>cross <span>·</span> built by hand <span>·</span> <a href="https://github.com/0x18231879">github</a></p></footer>
+<script src="site.js?v=2" defer></script>
+</body>
+</html>
