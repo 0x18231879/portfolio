@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Recursive:slnt,wght,CASL,CRSV,MONO@0,400..700,0,1,1&family=Share+Tech+Mono&display=swap">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <a class="skip" href="#main">skip to content</a>
@@ -29,6 +29,7 @@
     <a href="#netwatch"><span>netwatch</span></a>
     <a href="#zf-trading"><span>zf-trading</span></a>
     <a href="#mimmick"><span>mimmick</span></a>
+    <a href="#sentinel"><span>sentinel</span></a>
     <a href="#homelab"><span>homelab</span></a>
     <a href="#contact"><span>contact</span></a>
   </div>
@@ -51,7 +52,8 @@
       <a href="#netwatch"><span class="num">02</span><span class="t">netwatch</span><span class="d">passive network detection</span><span class="arrow">↘</span></a>
       <a href="#zf-trading"><span class="num">03</span><span class="t">zf-trading</span><span class="d">a watching &amp; deciding engine</span><span class="arrow">↘</span></a>
       <a href="#mimmick"><span class="num">04</span><span class="t">mimmick</span><span class="d">servers, tracked and moved</span><span class="arrow">↘</span></a>
-      <a href="#homelab"><span class="num">05</span><span class="t">homelab</span><span class="d">the infrastructure underneath</span><span class="arrow">↘</span></a>
+      <a href="#sentinel"><span class="num">05</span><span class="t">sentinel</span><span class="d">osint case work, with provenance</span><span class="arrow">↘</span></a>
+      <a href="#homelab"><span class="num">06</span><span class="t">homelab</span><span class="d">the infrastructure underneath</span><span class="arrow">↘</span></a>
     </nav>
   </header>
 
@@ -237,9 +239,55 @@
     </div>
   </section>
 
+  <section id="sentinel" class="band">
+    <div class="name">
+      <p class="idx">05 / intelligence</p>
+      <h2>sentinel</h2>
+      <p><b class="stamp">self-hosted · tailnet</b></p>
+      <p class="credit">python · fastapi · sqlite</p>
+    </div>
+    <div class="say">
+      <p>an osint workspace for a case file. collectors gather public traces into one place, every entity keeps the <b>module and evidence behind it</b>, and correlation only proposes a link until a person accepts it.</p>
+      <p class="aside">dorks, dns, certificates, archives and handles. provenance stays on the entity, noise stays out of the graph, and a degraded collector says so. the case below is a synthetic demo.</p>
+      <ul class="stack" aria-label="Stack"><li>python</li><li>fastapi</li><li>searxng</li><li>sqlite</li><li>case graph</li><li>audit chain</li></ul>
+    </div>
+    <div class="demo">
+      <div class="panel sn">
+        <div class="chat-top sn-top">
+          <span class="sn-brand">sentinel <i>·</i> case 0417</span>
+          <span class="sn-top-right">
+            <span class="sn-snap">synthetic case</span>
+            <button type="button" id="sn-reset">reset</button>
+          </span>
+        </div>
+        <div class="sn-grid">
+          <div class="sn-graph" id="sn-graph">
+            <svg id="sn-edges" viewBox="0 0 1000 520" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+            <div id="sn-nodes"></div>
+          </div>
+          <div class="sn-side">
+            <div class="sn-dhead"><h4 id="sn-title"></h4><span id="sn-type" class="sn-type"></span></div>
+            <div id="sn-facts" class="sn-facts"></div>
+            <div id="sn-source" class="sn-source"></div>
+            <h4 class="sn-prop-h">correlation proposals <span id="sn-prop-count"></span></h4>
+            <div id="sn-props" class="sn-props"></div>
+          </div>
+        </div>
+        <p class="sn-note" id="sn-note" aria-live="polite"></p>
+      </div>
+      <dl class="method">
+        <dt>collect</dt><dd>dorks, dns, certificates, archives and handles go through one runner; a module that cannot run fails with a reason instead of returning nothing.</dd>
+        <dt>provenance</dt><dd>every entity carries the module, the evidence record and the source url that produced it. nothing is shown as a bare fact.</dd>
+        <dt>correlate</dt><dd>rules compare the whole case and queue a proposal with its rule, confidence and evidence. accepted edges are the only lines drawn as fact.</dd>
+        <dt>quiet graph</dt><dd>bookkeeping links, calendar buckets and raw search hits are hidden by default; the board is what the operator chose to keep.</dd>
+        <dt>review</dt><dd>tasks, reports, watches and an audit chain sit next to the graph. an llm triage pass is opt-in and writes a review note, never an edge.</dd>
+      </dl>
+    </div>
+  </section>
+
   <section id="homelab" class="band">
     <div class="name">
-      <p class="idx">05 / infrastructure</p>
+      <p class="idx">06 / infrastructure</p>
       <h2>homelab</h2>
       <p><b class="stamp">one box</b></p>
       <p class="credit">debian · systemd · kvm · tailscale</p>
@@ -266,7 +314,7 @@
 
   <section id="contact" class="band contact">
     <div class="name">
-      <p class="idx">06 / contact</p>
+      <p class="idx">07 / contact</p>
       <h2>say hi</h2>
     </div>
     <div class="say">
@@ -278,6 +326,6 @@
 </main>
 
 <footer><p>cross <span>·</span> built by hand <span>·</span> <a href="https://github.com/0x18231879">github</a></p></footer>
-<script src="site.js?v=2" defer></script>
+<script src="site.js?v=3" defer></script>
 </body>
 </html>

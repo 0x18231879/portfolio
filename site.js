@@ -1045,10 +1045,248 @@
   }
 
   /* ------------------------------------------------------------------ */
+  /* sentinel: synthetic case graph — provenance + proposal review      */
+  /* ------------------------------------------------------------------ */
+  const SN_NODES = [
+    {
+      id: 'person', label: 'n. hale', type: 'person', x: 20, y: 30,
+      facts: [['role', 'logistics coordinator'], ['first seen', '2026-12-18'], ['sources', '2 public records']],
+      source: { module: 'github_user', evidence: 'profile full name matches the handle and the mailbox local part', record: 'ev_8f2c · github.com/nhale' }
+    },
+    {
+      id: 'email', label: 'n.hale@protonmail.com', type: 'email', x: 50, y: 15,
+      facts: [['provider', 'protonmail.com'], ['breach rows', '0 in the simulated set']],
+      source: { module: 'dork_engine', evidence: 'address surfaced in a public paste index result; title and snippet kept with the hit', record: 'ev_3c71 · paste index' }
+    },
+    {
+      id: 'handle', label: 'nhale', type: 'username', x: 20, y: 73,
+      facts: [['platforms', 'github · gitlab'], ['account age', 'since 2019']],
+      source: { module: 'username_enum', evidence: 'same handle on two platforms with the same bio line', record: 'ev_1a90 · github.com/nhale' }
+    },
+    {
+      id: 'domain', label: 'northwind-logistics.co', type: 'domain', x: 79, y: 30,
+      facts: [['registrar', 'namecheap'], ['created', '2024-02-11']],
+      source: { module: 'whois_lookup', evidence: 'registrant name matches n. hale; privacy proxy disabled', record: 'ev_5be2 · whois record' }
+    },
+    {
+      id: 'sub', label: 'vpn.northwind-logistics.co', type: 'subdomain', x: 79, y: 70,
+      facts: [['record', 'A · 203.0.113.42'], ['tls', 'certificate issued 2026-11-02']],
+      source: { module: 'dns_enum', evidence: 'address record resolved through a public resolver', record: 'ev_9d07 · dns answer' }
+    },
+    {
+      id: 'ip', label: '203.0.113.42', type: 'ip', x: 49, y: 85,
+      facts: [['asn', 'AS64500'], ['netblock', 'documentation range']],
+      source: { module: 'asn_info', evidence: 'asn and netblock looked up from the public routing table', record: 'ev_22af · ip whois' }
+    }
+  ];
+  const SN_EDGES = [
+    { a: 'person', b: 'email', type: 'linked_email' },
+    { a: 'person', b: 'handle', type: 'uses_handle' },
+    { a: 'domain', b: 'sub', type: 'subdomain_of' },
+    { a: 'sub', b: 'ip', type: 'resolves_to' }
+  ];
+  const SN_PROPOSALS = [
+    {
+      id: 'p1', a: 'handle', b: 'domain', type: 'same_operator', rule: 'handle_domain_match',
+      conf: 0.62, evidence: 'handle appears in the registrant contact for the domain and the whois name shares the surname.'
+    }
+  ];
+
+  function initSentinel() {
+    const graph = $('#sn-graph');
+    const svg = $('#sn-edges');
+    const host = $('#sn-nodes');
+    const noteEl = $('#sn-note');
+    const titleEl = $('#sn-title');
+    const typeEl = $('#sn-type');
+    const factsEl = $('#sn-facts');
+    const sourceEl = $('#sn-source');
+    const propsEl = $('#sn-props');
+    const countEl = $('#sn-prop-count');
+    const resetBtn = $('#sn-reset');
+    if (!graph || !svg || !host || !noteEl) return;
+
+    const NS = 'http://www.w3.org/2000/svg';
+    const byId = new Map(SN_NODES.map((n) => [n.id, n]));
+    const buttons = new Map();
+    const props = SN_PROPOSALS.map((p) => ({ ...p, status: 'proposed' }));
+    const edges = [];
+    let selected = 'person';
+    let rz = 0;
+    const isMobile = () => innerWidth <= 760;
+    const mobilePos = {
+      person: [20, 21], email: [50, 16], handle: [17, 55],
+      domain: [76, 32], sub: [76, 65], ip: [47, 84]
+    };
+    const pos = (n) => (isMobile() && mobilePos[n.id] ? mobilePos[n.id] : [n.x, n.y]);
+
+    function edgePath(a, b) {
+      const pa = pos(a), pb = pos(b);
+      const H = isMobile() ? 800 : 520;
+      const x1 = pa[0] * 10, y1 = pa[1] * H / 100;
+      const x2 = pb[0] * 10, y2 = pb[1] * H / 100;
+      const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+      const nx = -(y2 - y1) * 0.06, ny = (x2 - x1) * 0.06;
+      return `M${x1.toFixed(1)},${y1.toFixed(1)} Q${(mx + nx).toFixed(1)},${(my + ny).toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}`;
+    }
+
+    SN_EDGES.forEach((e) => {
+      const path = document.createElementNS(NS, 'path');
+      path.setAttribute('class', 'sn-edge');
+      path.dataset.a = e.a; path.dataset.b = e.b;
+      svg.append(path);
+      edges.push({ ...e, el: path, proposal: null });
+    });
+    props.forEach((p) => {
+      const path = document.createElementNS(NS, 'path');
+      path.setAttribute('class', 'sn-edge proposed');
+      path.dataset.a = p.a; path.dataset.b = p.b;
+      svg.append(path);
+      edges.push({ a: p.a, b: p.b, type: p.type, el: path, proposal: p });
+    });
+
+    SN_NODES.forEach((n) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sn-node';
+      b.dataset.id = n.id;
+      b.setAttribute('aria-label', `${n.label}, ${n.type}`);
+      const orb = el('span', { className: 'orb' });
+      orb.setAttribute('aria-hidden', 'true');
+      const lbl = el('span', { className: 'lbl', textContent: n.label });
+      const kind = el('span', { className: 'kind', textContent: n.type });
+      b.append(orb, lbl, kind);
+      b.addEventListener('click', () => { selected = n.id; paint(); });
+      host.append(b);
+      buttons.set(n.id, b);
+    });
+
+    function layout() {
+      const H = isMobile() ? 800 : 520;
+      svg.setAttribute('viewBox', `0 0 1000 ${H}`);
+      SN_NODES.forEach((n) => {
+        const b = buttons.get(n.id);
+        const [x, y] = pos(n);
+        b.style.left = `${x}%`;
+        b.style.top = `${y}%`;
+      });
+      edges.forEach((e) => {
+        const a = byId.get(e.a), b = byId.get(e.b);
+        if (a && b) e.el.setAttribute('d', edgePath(a, b));
+      });
+    }
+
+    function paintEdges() {
+      edges.forEach((e) => {
+        const p = e.proposal;
+        const status = p ? p.status : 'accepted';
+        const active = selected === e.a || selected === e.b;
+        e.el.style.display = status === 'rejected' ? 'none' : '';
+        // a pending proposal never dims: it is the one thing asking for a decision
+        const dim = !active && !(p && status === 'proposed');
+        e.el.setAttribute('class', 'sn-edge'
+          + (p && status === 'proposed' ? ' proposed' : '')
+          + (active ? ' active' : (dim ? ' dim' : '')));
+      });
+      const pendingNodes = new Set();
+      props.forEach((p) => {
+        if (p.status === 'proposed') { pendingNodes.add(p.a); pendingNodes.add(p.b); }
+      });
+      buttons.forEach((b, id) => {
+        b.classList.toggle('sel', id === selected);
+        b.classList.toggle('pending', pendingNodes.has(id));
+        b.setAttribute('aria-pressed', String(id === selected));
+      });
+    }
+
+    function paintDetail() {
+      const n = byId.get(selected);
+      if (!n) return;
+      titleEl.textContent = n.label;
+      typeEl.textContent = n.type;
+      factsEl.replaceChildren(...n.facts.map(([k, v]) => {
+        const row = el('div', { className: 'sn-fact' });
+        row.append(el('span', { textContent: k }), el('b', { textContent: v }));
+        return row;
+      }));
+      const src = n.source;
+      sourceEl.replaceChildren(
+        el('span', { className: 'src-k', textContent: 'provenance' }),
+        ...[['module', src.module], ['evidence', src.evidence], ['record', src.record]].map(([k, v]) => {
+          const row = el('div', { className: 'src-row' });
+          row.append(el('span', { textContent: k }), el('b', { textContent: v }));
+          return row;
+        })
+      );
+    }
+
+    function paintProps() {
+      const pending = props.filter((p) => p.status === 'proposed').length;
+      countEl.textContent = `${pending} pending`;
+      propsEl.replaceChildren(...props.map((p) => {
+        const card = el('div', { className: `sn-prop ${p.status}` });
+        const rule = el('div', { className: 'rule' });
+        rule.append(el('span', { textContent: `${p.a} → ${p.b} · ${p.type}` }),
+          el('b', { textContent: p.conf.toFixed(2) }));
+        card.append(rule, el('p', { textContent: p.evidence }));
+        if (p.status === 'proposed') {
+          const acts = el('div', { className: 'acts' });
+          const accept = el('button', { type: 'button', textContent: 'accept' });
+          const reject = el('button', { type: 'button', textContent: 'reject' });
+          accept.addEventListener('click', () => decide(p, 'accepted'));
+          reject.addEventListener('click', () => decide(p, 'rejected'));
+          acts.append(accept, reject);
+          card.append(acts);
+        } else {
+          card.append(el('div', {
+            className: 'settled',
+            textContent: p.status === 'accepted'
+              ? 'accepted by operator · edge recorded'
+              : 'rejected · no edge drawn'
+          }));
+        }
+        return card;
+      }));
+    }
+
+    function decide(p, status) {
+      p.status = status;
+      selected = status === 'accepted' ? p.a : selected;
+      noteEl.textContent = status === 'accepted'
+        ? `accepted: ${p.a} → ${p.b} · ${p.type} is now an accepted edge. the rule and confidence stay attached to it.`
+        : `rejected: ${p.rule} stays on record as a proposal, and no edge is drawn.`;
+      paint();
+    }
+
+    function paint() {
+      paintEdges();
+      paintDetail();
+      paintProps();
+    }
+
+    resetBtn?.addEventListener('click', () => {
+      props.forEach((p) => { p.status = 'proposed'; });
+      selected = 'person';
+      noteEl.textContent = 'click an entity to see the module and evidence behind it. the dashed line is a proposal, not a fact yet.';
+      paint();
+    });
+
+    addEventListener('resize', () => {
+      clearTimeout(rz);
+      rz = setTimeout(layout, 120);
+    }, { passive: true });
+
+    noteEl.textContent = 'click an entity to see the module and evidence behind it. the dashed line is a proposal, not a fact yet.';
+    layout();
+    paint();
+  }
+
+  /* ------------------------------------------------------------------ */
   try { initRail(); } catch (e) { console.error('rail', e); }
   try { initE2EELoader(); } catch (e) { console.error('e2ee loader', e); }
   try { initNetwatch(); } catch (e) { console.error('netwatch', e); }
   try { initZF(); } catch (e) { console.error('zf', e); }
   try { initMimmick(); } catch (e) { console.error('mimmick', e); }
+  try { initSentinel(); } catch (e) { console.error('sentinel', e); }
   try { initHomelab(); } catch (e) { console.error('homelab', e); }
 })();
