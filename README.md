@@ -8,6 +8,7 @@ Live: https://0x18231879.github.io/portfolio/
 - **netwatch** — passive network monitor; one synthetic frame through the whole pipeline.
 - **zf-trading** — watch → divergence → context gate → dispatch, shown as a synthetic candle replay.
 - **mimmick** — fleet inventory and private-hosting migrations; a synthetic operator console.
+- **sentinel** — self-hosted osint workspace; a synthetic case graph with provenance and proposal review.
 - **homelab** — clickable snapshot of the self-hosted graph.
 
 Static HTML, CSS and JavaScript. No build step.
@@ -21,6 +22,6 @@ python3 -m http.server 8788
 
 ## notes
 
-- The Netwatch, ZF Trading and Homelab panels are presentations with synthetic data. Nothing on the page talks to a live service or exposes a real network.
+- The Netwatch, ZF Trading, Mimmick, Sentinel and Homelab panels are presentations with synthetic data. Nothing on the page talks to a live service or exposes a real network.
 - The e2ee-core demo is loaded from `e2ee.js` only when its section approaches the viewport.
 - Fonts are loaded from Google Fonts.
